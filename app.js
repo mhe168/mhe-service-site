@@ -1,6 +1,7 @@
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
+
   var hdr = document.getElementById('hdr');
   var bar = document.getElementById('bar');
   var burger = document.getElementById('burger');
@@ -54,12 +55,11 @@
 
   var form = document.getElementById('devisForm');
   if (!form) return;
-  var okmsg = document.getElementById('okmsg');
   var MAIL = 'mah@twinmail.io';
 
   function showErr(name, on) {
     var input = form.querySelector('[name="' + name + '"]');
-    var err = form.querySelector('.err[data-for="' + name + '"]');
+    var err = document.querySelector('.err[data-for="' + name + '"]');
     if (input) input.classList.toggle('bad', on);
     if (err) err.classList.toggle('on', on);
   }
@@ -104,11 +104,40 @@
       val('message') || '(rien de precis)'
     ];
     var subject = 'Demande de site - ' + val('enseigne') + ' (' + val('ville') + ')';
-    var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    var body = lines.join('\n');
+    var href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
-    if (okmsg) okmsg.classList.add('on');
-    form.querySelector('button[type="submit"]').textContent = 'Ouverture de votre messagerie…';
-    window.location.href = href;
-    window.setTimeout(function () { window.location.href = 'merci.html'; }, 1400);
+    var card = document.getElementById('sentCard');
+    var mailLink = document.getElementById('sentMail');
+    var recap = document.getElementById('sentRecap');
+    var copyBtn = document.getElementById('sentCopy');
+    if (recap) recap.textContent = val('enseigne') + ' · ' + val('ville') + ' · ' + val('metier');
+    if (mailLink) mailLink.setAttribute('href', href);
+    if (copyBtn) copyBtn.dataset.body = subject + '\n\n' + body;
+
+    form.style.display = 'none';
+    if (card) {
+      card.hidden = false;
+      card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+    try { window.location.href = href; } catch (err) {}
   });
+
+  var copyBtn = document.getElementById('sentCopy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var txt = copyBtn.dataset.body || '';
+      var done = function () { copyBtn.textContent = 'Message copié ✓'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { copyBtn.textContent = 'Copie impossible'; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { copyBtn.textContent = 'Copie impossible'; }
+        document.body.removeChild(ta);
+      }
+    });
+  }
 })();
