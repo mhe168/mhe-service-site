@@ -307,9 +307,7 @@ h1 em{font-style:normal;background:linear-gradient(96deg,#fff 8%,#a9c9ff 46%,#6e
      <div class="mini"><i>4</i><div><b>Vous payez 25 €</b><span>PayPal, au nom de votre enseigne.</span></div></div>
      <div class="mini"><i>5</i><div><b>Je mets en ligne</b><span>Vous recevez le lien, prêt pour votre fiche Google.</span></div></div>
    </div>
-   <form class="form-card rv d1" name="devis" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
-     <input type="hidden" name="form-name" value="devis">
-     <p style="display:none"><label>Ne pas remplir <input name="bot-field"></label></p>
+   <form class="form-card rv d1" id="devisForm" onsubmit="return sendDevis(event)">
      <div class="field"><label for="n">Votre nom</label><input id="n" name="nom" placeholder="Prénom et nom" required></div>
      <div class="field"><label for="e">Votre entreprise</label><input id="e" name="entreprise" placeholder="Nom de l'enseigne" required></div>
      <div class="field"><label for="c">Téléphone ou e-mail</label><input id="c" name="contact" placeholder="Pour vous répondre" required></div>
@@ -352,4 +350,4 @@ document.querySelectorAll('.qa.open').forEach(o=>{o.classList.remove('open');o.q
 if(!open){qa.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}}));
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}));
 </script>
-</body></html>
+<script>function sendDevis(e){e.preventDefault();var f=e.target;var nom=f.nom.value,ent=f.entreprise.value,ct=f.contact.value,msg=f.message.value||"";var body="Nom : "+nom+"|Entreprise : "+ent+"|Contact : "+ct+"|"+msg;window.location.href="mailto:mah@twinmail.io?subject="+encodeURIComponent("Demande de site - "+ent)+"&body="+encodeURIComponent(body);setTimeout(function(){window.location.href="/merci.html";},900);return false;}</script></body></html>
