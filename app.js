@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  document.documentElement.classList.add('js');
   var hdr = document.getElementById('hdr');
   var bar = document.getElementById('bar');
   var burger = document.getElementById('burger');
