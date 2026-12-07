@@ -240,3 +240,21 @@ footer a:hover{color:#fff}
 .sent-actions{display:grid;gap:10px;margin:16px 0 6px}
 .sent-actions .btn{width:100%}
 .sent-fine{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+
+/* comparatif */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmp-col{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;box-shadow:var(--shadow)}
+.cmp-col h3{margin:0 0 16px;font-size:18px;letter-spacing:-.01em}
+.cmp-col ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.cmp-col li{display:flex;gap:10px;font-size:14.8px;color:var(--slate)}
+.cmp-col li span{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900;background:#FEF2F2;color:#B91C1C;margin-top:1px}
+.cmp-col.win{border-color:#BBF7D0;background:linear-gradient(180deg,#F7FEFB,#fff)}
+.cmp-col.win li{color:#1F2937}
+.cmp-col.win li span{background:#DCFCE7;color:#15803D}
+@media (max-width:760px){.cmp{grid-template-columns:1fr}}
+
+/* photos des exemples */
+.ex-top{background-size:cover;background-position:center;min-height:200px}
+.ex-top:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.05) 0%,rgba(11,18,32,.55) 45%,rgba(11,18,32,.9) 100%)}
+.ex-top small,.ex-top strong{position:relative;z-index:1}
+.ex-body{background:#fff}
