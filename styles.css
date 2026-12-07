@@ -258,3 +258,7 @@ footer a:hover{color:#fff}
 .ex-top:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,32,.05) 0%,rgba(11,18,32,.55) 45%,rgba(11,18,32,.9) 100%)}
 .ex-top small,.ex-top strong{position:relative;z-index:1}
 .ex-body{background:#fff}
+
+/* cartes exemples cliquables */
+a.ex{display:block;color:inherit;text-decoration:none}
+a.ex:after{content:"Voir la démo en vrai →";display:block;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--blue)}
