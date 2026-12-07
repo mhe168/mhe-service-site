@@ -198,8 +198,9 @@ footer a:hover{color:#fff}
 .mcta .btn{padding:10px 15px;font-size:13.5px;background:#fff;color:var(--ink)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
+.rv{transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
+.js .rv{opacity:0;transform:translateY(14px)}
+.js .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.06s}.d2{transition-delay:.12s}.d3{transition-delay:.18s}
 
 @media (max-width:960px){
