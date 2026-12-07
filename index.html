@@ -3,351 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MHE Service — le site de votre entreprise, prêt en 7 jours</title>
-<meta name="description" content="Sites vitrines pour artisans et petites entreprises : une page nette, rapide, avec vos informations réelles. Maquette offerte, 25 € à la livraison.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#0a0d14;--paper:#f7f5f0;--paper2:#efece4;--night:#070a11;--night2:#0b101b;
---line:rgba(10,13,20,.12);--lineD:rgba(255,255,255,.10);--muted:#59616f;--mutedD:#97a2b6;
---blue:#2f6bff;--cyan:#6ee7f9;--gold:#d8b877;--r:22px}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{line-height:1.03;letter-spacing:-.038em;font-weight:800}
-h1{font-size:clamp(42px,6.6vw,88px)}
-h2{font-size:clamp(31px,4.4vw,54px)}
-h3{font-size:18px;letter-spacing:-.015em}
-.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
-.lead{font-size:clamp(16px,1.35vw,19px);color:var(--muted);max-width:58ch}
-#prog{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));z-index:120}
-header{position:fixed;top:0;left:0;right:0;z-index:90;padding:16px 0;transition:.35s}
-header.on{background:rgba(247,245,240,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:9px 0}
-.nav{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;font-size:15.5px}
-.mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;letter-spacing:.06em}
-.menu{display:flex;gap:32px;font-size:13.8px;color:var(--muted)}
-.menu a{position:relative;transition:color .25s}
-.menu a:after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--ink);transition:right .35s cubic-bezier(.2,.7,.3,1)}
-.menu a:hover{color:var(--ink)}.menu a:hover:after{right:0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 28px;border-radius:999px;font-weight:650;font-size:15px;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s,background .35s,color .35s}
-.btn:hover{transform:translateY(-3px)}
-.btn-p{background:var(--ink);color:#fff}.btn-p:hover{box-shadow:0 20px 40px -18px rgba(10,13,20,.8)}
-.btn-l{background:#fff;color:var(--ink)}.btn-l:hover{box-shadow:0 20px 44px -16px rgba(255,255,255,.42)}
-.btn-g{border-color:var(--line);color:var(--ink)}.btn-g:hover{border-color:var(--ink)}
-.shine:after{content:"";position:absolute;top:0;left:-60%;width:38%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out infinite}
-@keyframes shine{0%,58%{left:-60%}82%,100%{left:130%}}
-.sm{height:44px;padding:0 20px;font-size:13.5px}
-
-/* HERO */
-.hero{position:relative;background-color:#070a11;background-image:
- radial-gradient(1000px 560px at 80% -10%,rgba(47,107,255,.42),transparent 62%),
- radial-gradient(760px 520px at 4% 108%,rgba(110,231,249,.16),transparent 60%);
- color:#fff;padding:176px 0 128px;overflow:hidden}
-.hero .grain{position:absolute;inset:0;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-.hero-in{position:relative;display:grid;grid-template-columns:1.16fr .84fr;gap:66px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:#cfe0ff;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);padding:9px 16px;border-radius:999px;margin-bottom:26px}
-.tag i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(110,231,249,.16);animation:pulse 2.6s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.86)}}
-h1 em{font-style:normal;background:linear-gradient(96deg,#fff 8%,#a9c9ff 46%,#6ee7f9 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .lead{margin-top:26px;color:#b8c4d8}
-.cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
-.facts{display:flex;gap:40px;margin-top:52px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#7e8da7}
-.facts b{display:block;font-size:23px;letter-spacing:-.03em;color:#fff;text-transform:none;margin-bottom:3px;font-weight:800}
-.hero-visual{position:relative}
-.hero-card{position:relative;border:1px solid rgba(255,255,255,.13);border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02));padding:26px;backdrop-filter:blur(12px);box-shadow:0 70px 110px -55px #000;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
-.hero-card:hover{transform:translateY(-6px) rotate(0)}
-.hc-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#8b9cb8}
-.hc-name{font-size:24px;font-weight:800;letter-spacing:-.035em;margin-top:16px;line-height:1.15}
-.hc-sub{font-size:12.5px;color:#9fb0ca;margin-top:7px}
-.hc-rate{display:flex;align-items:center;gap:9px;margin-top:18px;font-size:12.5px;color:#e9eff9}
-.stars{color:var(--gold);letter-spacing:2px;font-size:11.5px}
-.hc-bar{height:1px;background:rgba(255,255,255,.12);margin:20px 0}
-.hc-btn{background:#fff;color:#0a0d14;border-radius:12px;padding:13px;text-align:center;font-size:13px;font-weight:700}
-.hc-btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.22);color:#dfe7f5;margin-top:9px}
-.hc-lines{margin-top:20px;display:grid;gap:9px}
-.hc-lines i{display:block;height:8px;border-radius:5px;background:linear-gradient(90deg,rgba(255,255,255,.17),rgba(255,255,255,.04))}
-.chip{position:absolute;display:flex;align-items:center;gap:9px;background:rgba(11,16,27,.86);border:1px solid rgba(255,255,255,.14);padding:10px 15px;border-radius:999px;font-size:12px;color:#dbe4f2;backdrop-filter:blur(10px);box-shadow:0 24px 40px -24px #000;animation:bob 7s ease-in-out infinite}
-.chip.one{top:-18px;left:-26px}
-.chip.two{bottom:-22px;right:-14px;animation-delay:1.6s}
-.chip b{color:#fff}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-
-/* marquee */
-.marq{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#070a11;color:#78869c;overflow:hidden;padding:19px 0}
-.marq-track{display:flex;width:max-content;animation:slide 36s linear infinite}
-.marq-track span{display:flex;align-items:center;gap:52px;padding-right:52px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-.marq-track span:after{content:"◆";font-size:7px;color:#2b3648}
-@keyframes slide{to{transform:translateX(-50%)}}
-
-.pad{padding:116px 0}
-.alt{background:var(--paper2)}
-.head{max-width:700px;margin-bottom:64px}
-.lab{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:#78818f;margin-bottom:18px}
-.lab:before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
-.head p{margin-top:18px}
-
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.3,1),box-shadow .45s}
-.card:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(47,107,255,.55),transparent 46%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .45s}
-.card:hover{transform:translateY(-7px);box-shadow:0 34px 64px -42px rgba(10,13,20,.5)}
-.card:hover:before{opacity:1}
-.num{font-family:"Instrument Serif",serif;font-size:27px;color:var(--blue);display:block;margin-bottom:12px}
-.card p{color:var(--muted);font-size:15px;margin-top:10px}
-
-/* compare */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.col{border-radius:24px;padding:34px;border:1px solid var(--lineD);background:rgba(255,255,255,.03)}
-.col.bad{background:rgba(255,255,255,.015)}
-.col.good{background:linear-gradient(180deg,rgba(47,107,255,.16),rgba(110,231,249,.06));border-color:rgba(47,107,255,.35)}
-.col h3{font-size:15px;letter-spacing:.13em;text-transform:uppercase;color:#93a2ba;margin-bottom:22px}
-.col.good h3{color:#a9c9ff}
-.ln{display:flex;gap:13px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.8px;color:#c3cddd}
-.ln:last-child{border-bottom:none}
-.ln i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;flex:none;margin-top:2px;font-style:normal}
-.bad .ln i{background:rgba(255,255,255,.07);color:#8b99b0}
-.good .ln i{background:rgba(110,231,249,.16);color:#8ff0ff}
-
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
-.step{padding:36px 30px 36px 0;border-right:1px solid var(--line)}
-.step:nth-child(2),.step:nth-child(3){padding-left:30px}
-.step:last-child{border-right:none;padding-right:0}
-.step em{font-family:"Instrument Serif",serif;font-size:15px;color:#8d95a4;font-style:normal;display:block;margin-bottom:16px}
-.step p{color:var(--muted);font-size:15px;margin-top:10px}
-
-/* price */
-.priceband{background-color:#070a11;background-image:radial-gradient(780px 520px at 88% 0%,rgba(47,107,255,.34),transparent 64%);color:#fff;position:relative;overflow:hidden}
-.price{display:grid;grid-template-columns:1fr .9fr;gap:32px;align-items:stretch}
-.panel{border:1px solid var(--lineD);border-radius:26px;padding:44px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.012))}
-.amount{display:flex;align-items:flex-end;gap:12px;margin:16px 0 10px}
-.amount b{font-size:80px;line-height:.84;letter-spacing:-.05em;background:linear-gradient(160deg,#fff,#a3c0ec);-webkit-background-clip:text;background-clip:text;color:transparent}
-.amount span{color:#8fa0bd;font-size:13px;margin-bottom:13px}
-.list{display:grid;gap:14px;margin-top:28px}
-.list div{display:flex;gap:12px;font-size:15px;color:#d2dbe9}
-.tick{width:22px;height:22px;border-radius:50%;background:rgba(110,231,249,.14);color:#8ff0ff;display:grid;place-items:center;font-size:10.5px;flex:none;margin-top:1px}
-.note{font-size:12.8px;color:#7f8da4;margin-top:24px}
-
-/* faq */
-.faq{max-width:880px;border-top:1px solid var(--line)}
-.qa{border-bottom:1px solid var(--line)}
-.q{width:100%;background:none;border:none;text-align:left;font:inherit;font-weight:700;font-size:16.5px;color:inherit;padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;cursor:pointer;transition:color .25s}
-.q:hover{color:var(--blue)}
-.q i{width:22px;height:22px;position:relative;flex:none}
-.q i:before,.q i:after{content:"";position:absolute;background:currentColor;opacity:.65;transition:transform .35s}
-.q i:before{left:0;right:0;top:10px;height:1.5px}
-.q i:after{top:0;bottom:0;left:10px;width:1.5px}
-.qa.open .q i:after{transform:scaleY(0)}
-.qa .a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.7,.3,1)}
-.qa .a p{color:var(--muted);font-size:15.4px;max-width:72ch;padding-bottom:26px}
-
-/* final */
-.final{background-color:#0b101b;background-image:radial-gradient(700px 340px at 50% 0%,rgba(47,107,255,.3),transparent 72%);color:#fff;text-align:center;padding:136px 0;position:relative}
-.final h2{max-width:880px;margin:0 auto}
-.final .lead{margin:22px auto 0;color:#a7b4ca}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:95;display:none;gap:10px;padding:11px 14px calc(11px + env(safe-area-inset-bottom));background:rgba(7,10,17,.9);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.1)}
-.sticky .btn{flex:1;height:48px;font-size:14px}
-.foot{background:#0b101b;border-top:1px solid rgba(255,255,255,.09);padding:44px 0 40px;color:#78869c;font-size:13.2px}
-.foot .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.foot .small{font-size:11.8px;color:#5c6779;margin-top:16px;max-width:72ch}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .95s cubic-bezier(.2,.7,.3,1),transform .95s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
-.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-.form-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:start}
-.form-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:38px;box-shadow:0 40px 80px -60px rgba(10,13,20,.5)}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#78818f;margin-bottom:8px}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fbfaf7;border-radius:12px;padding:14px 16px;font:inherit;font-size:15px;color:var(--ink);transition:border-color .25s,background .25s,box-shadow .25s}
-.field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(47,107,255,.1)}
-.field textarea{min-height:120px;resize:vertical}
-.form-card button{width:100%;margin-top:6px}
-.form-note{font-size:12px;color:#7c8494;margin-top:14px;line-height:1.5}
-.form-side{padding-top:6px}
-.mini{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.mini:last-child{border-bottom:none}
-.mini i{width:30px;height:30px;border-radius:9px;background:rgba(47,107,255,.1);color:var(--blue);display:grid;place-items:center;font-size:13px;font-style:normal;flex:none}
-.mini b{display:block;font-size:14.5px;margin-bottom:2px}
-.mini span{font-size:13.5px;color:var(--muted)}
-@media(max-width:940px){.form-wrap{grid-template-columns:1fr}}
-@media(max-width:940px){
- .hero-in,.price,.compare{grid-template-columns:1fr}
- .cards,.steps{grid-template-columns:1fr}
- .step{border-right:none;border-bottom:1px solid var(--line);padding:28px 0!important}
- .menu{display:none}
- .hero{padding:140px 0 84px}
- .pad{padding:84px 0}
- .amount b{font-size:62px}
- .sticky{display:flex}
- body{padding-bottom:78px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-</style>
+<title>MHE Service — le site de votre entreprise, prêt en 7 jours pour 25 €</title>
+<meta name="description" content="Artisans, plombiers, électriciens, serruriers : un site vitrine professionnel, fait avec vos vraies infos Google, livré en 7 jours. 25 € une fois, sans abonnement, après validation.">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MHE Service — votre site vitrine d'artisan, prêt en 7 jours">
+<meta property="og:description" content="Un site propre, rapide et mobile, avec vos vraies informations. 25 € une seule fois, payé après validation.">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"MHE Service","description":"Création de sites vitrines pour artisans et artisans du bâtiment en France.","areaServed":"France","priceRange":"25 €","url":"https://mhe168.github.io/mhe-service-site/"}
+</script>
 </head>
 <body>
-<div id="prog"></div>
-<header id="hdr"><div class="wrap nav">
-  <a href="#top" class="logo"><div class="mark">MHE</div> MHE Service</a>
-  <nav class="menu"><a href="#offre">Offre</a><a href="#methode">Méthode</a><a href="#tarif">Tarif</a><a href="#devis">Demander</a><a href="#faq">Questions</a></nav>
-  <a href="#tarif" class="btn btn-p sm shine">Demander ma page</a>
-</div></header>
+<a class="skip" href="#devis">Aller au formulaire</a>
+<div class="bar" id="bar" aria-hidden="true"></div>
 
-<section class="hero" id="top">
- <div class="grain"></div>
- <div class="wrap hero-in">
-  <div>
-   <div class="tag rv"><i></i> Artisans &amp; petites entreprises</div>
-   <h1 class="rv d1">Votre métier mérite un site <em class="serif">à la hauteur</em>.</h1>
-   <p class="lead rv d2">Une page nette, rapide, pensée pour transformer une recherche Google en appel. Vos informations réelles, votre téléphone à portée de pouce, rien d'inventé.</p>
-   <div class="cta rv d3">
-     <a href="#tarif" class="btn btn-l">Voir l'offre — 25 €</a>
-     <a href="#methode" class="btn btn-g" style="color:#dfe7f5;border-color:rgba(255,255,255,.24)">Comment ça se passe</a>
-   </div>
-   <div class="facts rv d3"><div><b>25 €</b>prix de lancement</div><div><b>7 jours</b>mise en ligne</div><div><b>0 €</b>la maquette</div></div>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="#" class="logo" aria-label="MHE Service, accueil">
+      <span class="logo-mark">M</span>
+      <span>MHE Service<small>Site d'artisan</small></span>
+    </a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#tarif">Tarif</a>
+      <a href="#exemples">Exemples</a>
+      <a href="#faq">Questions</a>
+      <a href="#devis" class="btn btn-p">Demander mon site</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
   </div>
-  <div class="hero-visual rv d2">
-    <div class="chip one"><span>★</span> <b>4,9</b> · avis Google</div>
-    <div class="hero-card">
-      <div class="hc-top"><span>Plomberie · Lyon 6e</span><span>Aperçu</span></div>
-      <div class="hc-name">Votre entreprise,<br>enfin trouvable.</div>
-      <div class="hc-sub">Coordonnées, avis et contact sur une seule page.</div>
-      <div class="hc-rate"><span class="stars">★★★★★</span> 4,9 · 116 avis</div>
-      <div class="hc-bar"></div>
-      <div class="hc-btn">Appeler maintenant</div>
-      <div class="hc-btn ghost">Envoyer un SMS</div>
-      <div class="hc-lines"><i style="width:100%"></i><i style="width:82%"></i><i style="width:63%"></i></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="pill"><span class="dot"></span>Site livré en 7 jours · paiement après validation</span>
+      <h1>Votre métier mérite mieux qu'une <em>fiche Google</em>.</h1>
+      <p class="lede">Vous êtes artisan, vous travaillez bien, mais quand un client vous cherche, il ne trouve qu'un numéro. Je vous prépare un vrai site vitrine, propre et rapide, avec vos vraies informations.</p>
+      <div class="hero-cta">
+        <a href="#devis" class="btn btn-p">Créer mon site — 25 € →</a>
+        <a href="#exemples" class="btn btn-g">Voir un exemple</a>
+      </div>
+      <div class="trust">
+        <span><span class="tick">✓</span> 25 € une seule fois</span>
+        <span><span class="tick">✓</span> Sans abonnement</span>
+        <span><span class="tick">✓</span> Impeccable sur mobile</span>
+        <span><span class="tick">✓</span> Vous validez avant de payer</span>
+      </div>
     </div>
-    <div class="chip two"><span>⚡</span> prêt en <b>7 jours</b></div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="mock-screen">
+        <div class="mock-top">
+          <div class="mock-chip">Plomberie · Lyon</div>
+          <div class="mock-h">Dépannage<br>en moins d'une heure</div>
+          <p class="mock-p">Fuites, chauffe-eau, sanitaires — devis gratuit.</p>
+          <span class="mock-btn">Appeler maintenant</span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <div class="mock-card"><b>7j/7</b>Urgences</div>
+            <div class="mock-card"><b>15 ans</b>D'expérience</div>
+          </div>
+          <div class="mock-li"><span class="mock-check">✓</span> Intervention rapide</div>
+          <div class="mock-li"><span class="mock-check">✓</span> Devis clair, sans surprise</div>
+          <div class="mock-li"><span class="mock-check">✓</span> Travail soigné</div>
+        </div>
+      </div>
+      <div class="mock-badge"><i>✓</i><span>En ligne<small>en 7 jours</small></span></div>
+    </div>
   </div>
- </div>
 </section>
 
-<div class="marq"><div class="marq-track">
- <span>Plomberie</span><span>Électricité</span><span>Serrurerie</span><span>Peinture</span><span>Menuiserie</span><span>Carrelage</span><span>Couverture</span><span>Maçonnerie</span><span>Chauffage</span><span>Plaquiste</span>
- <span>Plomberie</span><span>Électricité</span><span>Serrurerie</span><span>Peinture</span><span>Menuiserie</span><span>Carrelage</span><span>Couverture</span><span>Maçonnerie</span><span>Chauffage</span><span>Plaquiste</span>
-</div></div>
-
-<section class="pad" id="offre"><div class="wrap">
- <div class="head rv"><div class="lab">L'offre</div><h2>Un site utile,<br>pas une brochure.</h2><p class="lead">La plupart des artisans n'ont pas besoin de dix pages. Ils ont besoin d'être trouvés, crus et appelés.</p></div>
- <div class="cards">
-  <div class="card rv"><span class="num">01</span><h3>Fait pour sonner</h3><p>Un bouton d'appel fixé en bas d'écran sur mobile, un autre en haut de page. Un appui, l'appel part.</p></div>
-  <div class="card rv d1"><span class="num">02</span><h3>Des informations vraies</h3><p>Adresse, téléphone, note et nombre d'avis : uniquement ce qui est public et vérifiable sur votre fiche Google.</p></div>
-  <div class="card rv d2"><span class="num">03</span><h3>Chargement immédiat</h3><p>Une page unique, du HTML léger, aucune dépendance inutile. Elle s'ouvre en moins d'une seconde.</p></div>
- </div>
-</div></section>
-
-<section class="pad alt" id="methode"><div class="wrap">
- <div class="head rv"><div class="lab">Méthode</div><h2>Trois étapes,<br>zéro surprise.</h2><p class="lead">Vous voyez le résultat avant de payer, et vous ne payez que s'il vous plaît.</p></div>
- <div class="steps">
-  <div class="step rv"><em>Étape 01</em><h3>La maquette</h3><p>Je prépare votre page à partir des informations publiques de votre entreprise. Elle est prête en quelques minutes.</p></div>
-  <div class="step rv d1"><em>Étape 02</em><h3>Votre validation</h3><p>Vous recevez une capture d'écran. Couleurs, textes, ordre des rubriques : vous demandez, je corrige.</p></div>
-  <div class="step rv d2"><em>Étape 03</em><h3>La mise en ligne</h3><p>Après paiement, je publie la page et vous envoie le lien. Vous l'ajoutez à votre fiche Google.</p></div>
- </div>
-</div></section>
-
-<section class="pad priceband"><div class="wrap">
- <div class="head rv"><div class="lab" style="color:#8fa0bd">Le changement</div><h2 style="color:#fff">Ce que voit un client<br>avant de vous appeler.</h2></div>
- <div class="compare">
-   <div class="col bad rv"><h3>Sans site</h3>
-     <div class="ln"><i>–</i><span>Une fiche Google sans lien vers votre travail</span></div>
-     <div class="ln"><i>–</i><span>Le client compare sans savoir ce que vous faites</span></div>
-     <div class="ln"><i>–</i><span>Aucun endroit pour lire vos prestations</span></div>
-     <div class="ln"><i>–</i><span>Il appelle le concurrent mieux présenté</span></div>
-   </div>
-   <div class="col good rv d1"><h3>Avec votre page</h3>
-     <div class="ln"><i>✓</i><span>Un lien propre à ajouter sur votre fiche Google</span></div>
-     <div class="ln"><i>✓</i><span>Vos coordonnées et vos avis au même endroit</span></div>
-     <div class="ln"><i>✓</i><span>Un bouton d'appel visible, sans chercher</span></div>
-     <div class="ln"><i>✓</i><span>Une image sérieuse, au niveau de votre travail</span></div>
-   </div>
- </div>
-</div></section>
-
-<section class="pad" id="tarif" style="background:var(--paper)"><div class="wrap">
- <div class="head rv"><div class="lab">Tarif</div><h2>25 €, une seule fois.</h2></div>
- <div class="price" style="color:var(--ink)">
-  <div class="card rv" style="padding:44px">
-    <div class="amount"><b style="background:linear-gradient(160deg,#0a0d14,#3a4a66);-webkit-background-clip:text;background-clip:text;color:transparent">25</b><span style="color:#59616f">€ TTC · page unique</span></div>
-    <p class="lead" style="font-size:16px">Prix de lancement. Pas d'abonnement, pas de frais cachés. La maquette est offerte : vous ne payez qu'après l'avoir validée.</p>
-    <div class="list">
-      <div style="color:#2a3140"><span class="tick" style="background:rgba(47,107,255,.1);color:#2f6bff">✓</span><span>Page responsive, lisible sur téléphone</span></div>
-      <div style="color:#2a3140"><span class="tick" style="background:rgba(47,107,255,.1);color:#2f6bff">✓</span><span>Boutons d'appel et de SMS réels</span></div>
-      <div style="color:#2a3140"><span class="tick" style="background:rgba(47,107,255,.1);color:#2f6bff">✓</span><span>Note et lien vers vos avis Google</span></div>
-      <div style="color:#2a3140"><span class="tick" style="background:rgba(47,107,255,.1);color:#2f6bff">✓</span><span>Formulaire de contact</span></div>
-      <div style="color:#2a3140"><span class="tick" style="background:rgba(47,107,255,.1);color:#2f6bff">✓</span><span>Une série de corrections incluse</span></div>
-    </div>
-    <p class="note">Paiement PayPal au nom de votre enseigne. Livraison en 7 jours après validation.</p>
+<div class="marq" aria-hidden="true">
+  <div class="marq-track">
+    <span>Plomberie</span><span>Électricité</span><span>Serrurerie</span><span>Peinture</span><span>Menuiserie</span><span>Plaquiste</span><span>Toiture</span><span>Carrelage</span><span>Maçonnerie</span><span>Chauffage</span>
+    <span>Plomberie</span><span>Électricité</span><span>Serrurerie</span><span>Peinture</span><span>Menuiserie</span><span>Plaquiste</span><span>Toiture</span><span>Carrelage</span><span>Maçonnerie</span><span>Chauffage</span>
   </div>
-  <div class="card rv d1" style="padding:44px;background:var(--ink);color:#fff;border:none">
-    <h3 style="margin-bottom:10px">Le paiement, en clair</h3>
-    <p style="color:#9fb0ca;font-size:14.5px">Trois mouvements, aucun engagement avant.</p>
-    <div class="list">
-      <div><span class="tick">1</span><span>Vous validez la capture d'écran</span></div>
-      <div><span class="tick">2</span><span>Vous réglez 25 € sur PayPal en indiquant le nom de votre enseigne</span></div>
-      <div><span class="tick">3</span><span>Le site est mis en ligne et le lien vous est envoyé</span></div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Le problème</p>
+      <h2>Un client qui cherche un artisan appelle celui qu'il trouve.</h2>
+      <p>Pas le plus compétent : le plus visible. Sans site, vous laissez passer des chantiers que vous auriez très bien faits.</p>
     </div>
-    <div style="margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)">
-      <p style="color:#9fb0ca;font-size:14.5px">Aucun lien n'est transmis avant le paiement.</p>
+    <div class="grid g3">
+      <div class="card rv">
+        <div class="ico r">✕</div>
+        <h3>Vous êtes invisible</h3>
+        <p>Une fiche Google sans site, et le client repart chez le concurrent qui a une page propre.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="ico r">✕</div>
+        <h3>Vos photos se perdent</h3>
+        <p>Vos chantiers sont beaux, mais ils restent dans votre téléphone. Personne ne les voit.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="ico r">✕</div>
+        <h3>Vous répétez tout au téléphone</h3>
+        <p>Horaires, zone, prestations, devis : les mêmes réponses dix fois par jour.</p>
+      </div>
     </div>
-    <a href="#faq" class="btn btn-g" style="margin-top:26px;width:100%;color:#dfe7f5;border-color:rgba(255,255,255,.22)">Voir les questions</a>
   </div>
- </div>
-</div></section>
+</section>
 
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">La solution</p>
+      <h2>Un site simple, qui fait exactement son travail.</h2>
+      <p>Pas de gadget. Une page claire qui rassure en trois secondes et fait sonner votre téléphone.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card rv">
+        <div class="ico">◎</div>
+        <h3>Vos vraies informations</h3>
+        <p>Nom, métier, ville, horaires, zone d'intervention : tout est repris de votre fiche Google, sans invention.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="ico">⚡</div>
+        <h3>Rapide et mobile</h3>
+        <p>Plus de 8 clients sur 10 vous cherchent sur téléphone. Le site s'affiche en moins d'une seconde, partout.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="ico">✆</div>
+        <h3>Un bouton d'appel visible</h3>
+        <p>Un seul geste pour vous joindre, et un formulaire pour les clients qui préfèrent écrire.</p>
+      </div>
+      <div class="card rv">
+        <div class="ico g">✓</div>
+        <h3>Prêt en 7 jours</h3>
+        <p>Vous recevez une capture de la page. Vous dites oui, ou je corrige. Rien ne se publie sans votre accord.</p>
+      </div>
+      <div class="card rv d1">
+        <div class="ico g">✓</div>
+        <h3>Paiement après validation</h3>
+        <p>25 €, une seule fois. Pas d'abonnement, pas de frais cachés, pas d'engagement.</p>
+      </div>
+      <div class="card rv d2">
+        <div class="ico g">✓</div>
+        <h3>Modifications incluses</h3>
+        <p>Horaires, prestations, photos, numéro : je mets à jour au démarrage, puis vous gardez la main.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="pad" id="devis"><div class="wrap">
- <div class="head rv"><div class="lab">Demander ma page</div><h2>Dites-moi qui vous êtes,<br>je fais le reste.</h2><p class="lead">Vous remplissez trois champs. Je prépare la maquette, je vous l'envoie, et vous ne payez que si elle vous plaît.</p></div>
- <div class="form-wrap">
-   <div class="form-side rv">
-     <div class="mini"><i>1</i><div><b>Vous envoyez le formulaire</b><span>Nom, activité, un moyen de vous joindre.</span></div></div>
-     <div class="mini"><i>2</i><div><b>Je prépare la maquette</b><span>À partir de votre fiche Google, en quelques heures.</span></div></div>
-     <div class="mini"><i>3</i><div><b>Vous validez la capture</b><span>Corrections incluses avant tout paiement.</span></div></div>
-     <div class="mini"><i>4</i><div><b>Vous payez 25 €</b><span>PayPal, au nom de votre enseigne.</span></div></div>
-     <div class="mini"><i>5</i><div><b>Je mets en ligne</b><span>Vous recevez le lien, prêt pour votre fiche Google.</span></div></div>
-   </div>
-   <form class="form-card rv d1" id="devisForm" onsubmit="return sendDevis(event)">
-     <div class="field"><label for="n">Votre nom</label><input id="n" name="nom" placeholder="Prénom et nom" required></div>
-     <div class="field"><label for="e">Votre entreprise</label><input id="e" name="entreprise" placeholder="Nom de l'enseigne" required></div>
-     <div class="field"><label for="c">Téléphone ou e-mail</label><input id="c" name="contact" placeholder="Pour vous répondre" required></div>
-     <div class="field"><label for="m">Votre activité, en une ligne</label><textarea id="m" name="message" placeholder="Ex. plombier à Lyon 3e, 12 ans d'expérience"></textarea></div>
-     <button type="submit" class="btn btn-p shine">Envoyer ma demande</button>
-     <p class="form-note">Aucune donnée n'est revendue. Je réponds personnellement, sous 24 heures ouvrées.</p>
-   </form>
- </div>
-</div></section>
-<section class="pad alt" id="faq"><div class="wrap">
- <div class="head rv"><div class="lab">Questions</div><h2>Ce qu'on me demande souvent.</h2></div>
- <div class="faq">
-  <div class="qa rv"><button class="q">Le site m'appartient-il ?<i></i></button><div class="a"><p>Oui. La page est faite pour votre entreprise, avec vos informations. Vous l'ajoutez à votre fiche Google et vous pouvez me demander des modifications quand vous voulez.</p></div></div>
-  <div class="qa rv d1"><button class="q">Pourquoi seulement une page ?<i></i></button><div class="a"><p>Parce que c'est ce qui fonctionne pour un artisan : tout ce dont un client a besoin sur un seul écran, sans navigation inutile. Une page se charge plus vite et se lit mieux.</p></div></div>
-  <div class="qa rv d2"><button class="q">Et si une information est fausse ?<i></i></button><div class="a"><p>Je ne publie que des données publiques, reprises de votre fiche Google. Vous corrigez ce qui doit l'être avant la mise en ligne, et je mets à jour.</p></div></div>
-  <div class="qa rv d2"><button class="q">Combien de temps pour être en ligne ?<i></i></button><div class="a"><p>La maquette est prête le jour même. Après votre validation et le paiement, la mise en ligne prend quelques minutes, dans un délai de 7 jours maximum.</p></div></div>
- </div>
-</div></section>
+<section class="alt" id="comment">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Déroulé</p>
+      <h2>Quatre étapes, zéro paperasse.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Vous demandez</h3><p>Nom de l'enseigne, métier, ville et un contact. Deux minutes suffisent.</p></div>
+      <div class="step rv d1"><h3>Je prépare</h3><p>Je construis la page avec vos vraies informations Google. Aucune donnée inventée.</p></div>
+      <div class="step rv d2"><h3>Vous validez</h3><p>Je vous envoie une capture d'écran. Vous corrigez, j'ajuste jusqu'à ce que ce soit juste.</p></div>
+      <div class="step rv d3"><h3>Vous payez, je publie</h3><p>25 € par PayPal, votre enseigne en message. Le lien du site arrive juste après.</p></div>
+    </div>
+  </div>
+</section>
 
-<section class="final"><div class="wrap">
- <h2 class="rv">Votre prochain client<br>vous cherche <em class="serif">déjà</em>.</h2>
- <p class="lead rv d1">Sans site, il tombe sur une fiche Google sans lien, ou sur un concurrent. Une page propre suffit à changer la donne.</p>
- <div class="cta rv d2" style="justify-content:center"><a href="#top" class="btn btn-l">Commencer par la maquette</a><a href="#tarif" class="btn btn-g" style="color:#dfe7f5;border-color:rgba(255,255,255,.24)">Relire l'offre</a></div>
-</div></section>
+<section id="tarif">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Tarif</p>
+      <h2>Un prix, une fois, pas de piège.</h2>
+      <p>Le prix d'un dépannage. Le site reste à vous.</p>
+    </div>
+    <div class="price-wrap">
+      <div class="price-card rv">
+        <p class="eyebrow" style="color:#93C5FD">Site vitrine artisan</p>
+        <div class="price-tag"><b>25 €</b><span>une seule fois</span></div>
+        <p class="price-note">Payé uniquement après votre validation. Sans abonnement, sans frais mensuels.</p>
+        <ul class="inc">
+          <li><i>✓</i> Une page professionnelle, à votre nom</li>
+          <li><i>✓</i> Vos informations Google vérifiées</li>
+          <li><i>✓</i> Bouton d'appel + formulaire de contact</li>
+          <li><i>✓</i> Version mobile soignée</li>
+          <li><i>✓</i> Mise en ligne et lien définitif</li>
+          <li><i>✓</i> Corrections avant publication</li>
+        </ul>
+        <a href="#devis" class="btn">Demander ma maquette</a>
+        <p class="price-fine">Paiement PayPal · votre enseigne dans le message · lien envoyé après réception</p>
+      </div>
+      <div class="why">
+        <div class="why-item rv">
+          <div class="why-ico">1</div>
+          <div><b>Vous voyez avant de payer</b><p>La capture est envoyée avant tout règlement. Si ça ne vous plaît pas, vous ne payez rien.</p></div>
+        </div>
+        <div class="why-item rv d1">
+          <div class="why-ico">2</div>
+          <div><b>Le lien arrive après le paiement</b><p>C'est la seule règle : le site se met en ligne dès que le paiement est reçu, jamais avant.</p></div>
+        </div>
+        <div class="why-item rv d2">
+          <div class="why-ico">3</div>
+          <div><b>Pas de rendez-vous commercial</b><p>Tout se fait par message et par téléphone. Aucun déplacement, aucune réunion.</p></div>
+        </div>
+        <div class="why-item rv d3">
+          <div class="why-ico">4</div>
+          <div><b>Vous restez propriétaire</b><p>Le site est à votre enseigne. Il ne disparaît pas si vous arrêtez de travailler avec moi.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<footer class="foot"><div class="wrap">
- <div class="row"><div><b style="color:#fff">MHE Service</b> · sites vitrines pour artisans et petites entreprises</div><div>Lyon · toute la France</div></div>
- <div class="small">Les exemples cités sont des réalisations à partir d'informations publiques Google. Aucune prestation, aucun horaire et aucun témoignage ne sont inventés.</div>
-</div></footer>
+<section class="alt" id="exemples">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Exemples</p>
+      <h2>À quoi ça ressemble.</h2>
+      <p>Trois styles, adaptés au métier. La structure reste la même : claire, rapide, orientée appel.</p>
+    </div>
+    <div class="ex-grid">
+      <article class="ex rv">
+        <div class="ex-top ex-a"><small>Plomberie · Lyon</small><strong>Dépannage<br>en moins d'une heure</strong></div>
+        <div class="ex-body">
+          <p>Bouton d'appel immédiat, zone d'intervention, urgences 7j/7 et liste des prestations.</p>
+          <div class="chips"><span class="chip">Appel direct</span><span class="chip">Urgences</span><span class="chip">Devis gratuit</span></div>
+        </div>
+      </article>
+      <article class="ex rv d1">
+        <div class="ex-top ex-b"><small>Électricité · Villeurbanne</small><strong>Mise aux normes<br>et dépannage</strong></div>
+        <div class="ex-body">
+          <p>Un ton rassurant, les certifications, et un formulaire pour les demandes de devis.</p>
+          <div class="chips"><span class="chip">Certifié</span><span class="chip">Devis</span><span class="chip">Particuliers</span></div>
+        </div>
+      </article>
+      <article class="ex rv d2">
+        <div class="ex-top ex-c"><small>Peinture · Rhône</small><strong>Rénovation<br>intérieure soignée</strong></div>
+        <div class="ex-body">
+          <p>Mise en avant des réalisations, des finitions et de la propreté du chantier.</p>
+          <div class="chips"><span class="chip">Réalisations</span><span class="chip">Finitions</span><span class="chip">Devis</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<div class="sticky"><a href="#tarif" class="btn btn-l">Voir l'offre 25 €</a></div>
+<section id="devis">
+  <div class="wrap form-wrap">
+    <div class="form-side rv">
+      <p class="eyebrow">Demande</p>
+      <h2>Dites-moi qui vous êtes, je prépare la page.</h2>
+      <p>Réponse dans la journée. Aucun engagement, aucun paiement à cette étape.</p>
+      <ul class="side-list">
+        <li><i>→</i> Je reprends uniquement vos informations publiques Google.</li>
+        <li><i>→</i> Vous recevez une capture avant toute mise en ligne.</li>
+        <li><i>→</i> Le paiement de 25 € n'arrive qu'après votre accord.</li>
+        <li><i>→</i> Si vous refusez, la page est supprimée.</li>
+      </ul>
+    </div>
 
-<script>
-const hdr=document.getElementById('hdr'),prog=document.getElementById('prog');
-addEventListener('scroll',()=>{hdr.classList.toggle('on',scrollY>12);const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -50px 0px'});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.q').forEach(b=>b.addEventListener('click',()=>{const qa=b.parentElement,a=qa.querySelector('.a'),open=qa.classList.contains('open');
-document.querySelectorAll('.qa.open').forEach(o=>{o.classList.remove('open');o.querySelector('.a').style.maxHeight='0px'});
-if(!open){qa.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}}));
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}));
-</script>
-<script>function sendDevis(e){e.preventDefault();var f=e.target;var nom=f.nom.value,ent=f.entreprise.value,ct=f.contact.value,msg=f.message.value||"";var body="Nom : "+nom+"|Entreprise : "+ent+"|Contact : "+ct+"|"+msg;window.location.href="mailto:mah@twinmail.io?subject="+encodeURIComponent("Demande de site - "+ent)+"&body="+encodeURIComponent(body);setTimeout(function(){window.location.href="/merci.html";},900);return false;}</script></body></html>
+    <form class="form-card rv d1" id="devisForm" novalidate>
+      <div class="okmsg" id="okmsg">Merci, votre demande est prête à partir. Votre messagerie s'ouvre…</div>
+      <div class="row">
+        <div class="field">
+          <label for="nom">Votre nom <span class="req">*</span></label>
+          <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Jean Martin" required>
+          <div class="err" data-for="nom">Indiquez votre nom.</div>
+        </div>
+        <div class="field">
+          <label for="enseigne">Nom de l'enseigne <span class="req">*</span></label>
+          <input id="enseigne" name="enseigne" type="text" placeholder="Martin Plomberie" required>
+          <div class="err" data-for="enseigne">Indiquez le nom de l'enseigne.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="metier">Métier <span class="req">*</span></label>
+          <select id="metier" name="metier" required>
+            <option value="">Choisir…</option>
+            <option>Plomberie / chauffage</option>
+            <option>Électricité</option>
+            <option>Serrurerie</option>
+            <option>Peinture / plâtrerie</option>
+            <option>Menuiserie</option>
+            <option>Toiture</option>
+            <option>Carrelage</option>
+            <option>Maçonnerie</option>
+            <option>Autre</option>
+          </select>
+          <div class="err" data-for="metier">Choisissez votre métier.</div>
+        </div>
+        <div class="field">
+          <label for="ville">Ville <span class="req">*</span></label>
+          <input id="ville" name="ville" type="text" autocomplete="address-level2" placeholder="Lyon" required>
+          <div class="err" data-for="ville">Indiquez votre ville.</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="tel">Téléphone</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="req">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required>
+          <div class="err" data-for="email">Entrez un email valide.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="message">Ce que vous voulez mettre en avant</label>
+        <textarea id="message" name="message" placeholder="Horaires, zone d'intervention, prestations, années d'expérience…"></textarea>
+      </div>
+      <label class="consent">
+        <input id="consent" name="consent" type="checkbox" required>
+        <span>J'accepte d'être recontacté au sujet de ma demande. Mes informations servent uniquement à créer la page.</span>
+      </label>
+      <div class="err" data-for="consent" style="margin-top:-10px;margin-bottom:12px">Merci de cocher cette case.</div>
+      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-p" type="submit">Recevoir ma maquette →</button>
+      <p class="form-fine">Gratuit à cette étape · aucun paiement demandé</p>
+    </form>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">Questions</p>
+      <h2>Ce qu'on me demande le plus.</h2>
+    </div>
+    <div class="faq">
+      <details class="rv"><summary>Pourquoi seulement 25 € ?</summary><p>Parce que le travail est déjà cadré : vos informations existent publiquement, la structure est prête. Je gagne du temps, donc je peux proposer un prix bas. C'est un paiement unique, pas un abonnement.</p></details>
+      <details class="rv"><summary>Je paie avant de voir le site ?</summary><p>Non. Vous recevez d'abord une capture d'écran de la page terminée. Vous validez, puis vous payez 25 €. Le lien du site est envoyé après réception du paiement — c'est la seule condition.</p></details>
+      <details class="rv"><summary>Comment se passe le paiement ?</summary><p>Par PayPal, via un lien simple. Vous indiquez le nom de votre enseigne dans le message du paiement pour que je retrouve votre dossier immédiatement.</p></details>
+      <details class="rv"><summary>Le site m'appartient vraiment ?</summary><p>Oui. Il est publié à votre enseigne et reste en ligne. Vous n'êtes engagé sur aucune durée et il n'y a aucun prélèvement mensuel.</p></details>
+      <details class="rv"><summary>Et si je n'aime pas ?</summary><p>Vous me dites ce qui ne va pas, je corrige. Si le résultat ne vous convient toujours pas, vous ne payez rien et la page est supprimée.</p></details>
+      <details class="rv"><summary>Combien de temps pour être en ligne ?</summary><p>Sept jours en moyenne, souvent moins. Le délai dépend surtout de la vitesse à laquelle vous validez la capture et le paiement.</p></details>
+      <details class="rv"><summary>Puis-je faire modifier mes horaires plus tard ?</summary><p>Oui. Les changements simples au démarrage sont inclus. Ensuite, une modification reste rapide et peu coûteuse : vous m'écrivez, je mets à jour.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Votre prochain client vous cherche déjà.</h2>
+    <p>Soyez celui qu'il trouve. Une page propre, un bouton d'appel, 25 € une fois.</p>
+    <a href="#devis" class="btn">Demander ma maquette →</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 MHE Service · Sites vitrines pour artisans</div>
+    <div>Sans abonnement · Paiement après validation · <a href="#devis">Demander un site</a></div>
+  </div>
+</footer>
+
+<div class="mcta" aria-hidden="true">
+  <div><b>Site prêt en 7 jours</b><small>25 € une fois, après validation</small></div>
+  <a href="#devis" class="btn">Je veux le mien</a>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
