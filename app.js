@@ -55,7 +55,7 @@
 
   var form = document.getElementById('devisForm');
   if (!form) return;
-  var MAIL = 'mah@twinmail.io';
+  var MAIL = 'jerends21@gmail.com';
 
   function showErr(name, on) {
     var input = form.querySelector('[name="' + name + '"]');
