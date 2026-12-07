@@ -120,7 +120,6 @@
       card.hidden = false;
       card.scrollIntoView({ block: 'center', behavior: 'smooth' });
     }
-    try { window.location.href = href; } catch (err) {}
   });
 
   var copyBtn = document.getElementById('sentCopy');
